@@ -1,0 +1,17 @@
+//#"EndDate-FromData" 
+
+(
+
+let
+  
+  source = List.Max( # your date table name here #[date])
+
+  in 
+
+   source 
+
+
+)
+
+
+meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=false]

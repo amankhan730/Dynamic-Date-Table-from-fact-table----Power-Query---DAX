@@ -1,0 +1,28 @@
+let 
+
+     //Day1 = StartDate - Refering to the Created Parameter ,
+    //Day2 = EndDate - Refering to the Created Parameter ,
+     // 1. Calculate how many days are in the range
+     DayCount = Duration.Days(EndDate - StartDate) + 1,
+    
+    // 2. Generate a list of dates starting from StartDate
+    DateList = List.Dates(StartDate, DayCount, #duration(1, 0, 0, 0)),
+    
+    // 3. Convert that list into a table
+    TableFromList = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}),
+    
+    // 4. Change the type to Date
+    TypedTable = Table.TransformColumnTypes(TableFromList, {{"Date", type date}}),
+    
+    // 5. Add all your attributes (Year, Month, etc.)
+    AddYear = Table.AddColumn(TypedTable, "Year", each Date.Year([Date]), Int64.Type),
+    AddMonthName = Table.AddColumn(AddYear, "Month Name", each Date.MonthName([Date]), type text),
+    AddMonthNo = Table.AddColumn(AddMonthName, "Month", each Date.Month([Date]), Int64.Type),
+    AddQuater = Table.AddColumn(AddMonthNo , "Quarter" , each Date.QuarterOfYear( [Date]) ,  Int64.Type ) , 
+    AddWeekofYear = Table.AddColumn(AddQuater, "Week of Year", each Date.WeekOfYear([Date]), Int64.Type),  
+    AddWeekofMonth = Table.AddColumn( AddWeekofYear , "Week of Month" , each Date.WeekOfMonth( [Date] ), Int64.Type ) ,  
+    AddDayName = Table.AddColumn( AddWeekofMonth , "Day Name" , each Date.DayOfWeekName([Date]) , type text  ) ,   
+    AddDay = Table.AddColumn(AddDayName , "Day", each Date.Day([Date]), Int64.Type),
+    AddDayofYear = Table.AddColumn( AddDay , "Day of Year" , each Date.DayOfYear([Date]) , Int64.Type  )
+in
+    AddDayofYear
